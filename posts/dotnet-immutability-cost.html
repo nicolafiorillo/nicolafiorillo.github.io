@@ -19,180 +19,221 @@
     <meta property="article:published_time" content="2026-02-10">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f0e9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171916">
+  <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="bg-neutral-50 text-neutral-800 min-h-screen">
-    <div class="max-w-2xl mx-auto px-6 py-16 md:py-24">
-
-        <!-- Header -->
-        <header class="mb-12">
-            <div class="flex justify-between items-start mb-8">
-                <a href="../til.html"
-                    class="text-neutral-500 hover:text-neutral-800 transition-colors text-sm flex items-center gap-1">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                    </svg>
-                    Back to TIL
-                </a>
-                <time datetime="2026-02-10" class="text-sm text-neutral-600 font-mono">2026-02-10</time>
-            </div>
-
-            <h1 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">The "Cost" of Immutability in .NET
-            </h1>
-            <div class="flex gap-2">
-                <span class="text-xs font-medium text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded">.NET</span>
-                <span class="text-xs font-medium text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded">Performance</span>
-            </div>
-        </header>
-
-        <main>
-        <!-- Content -->
-        <article class="prose prose-neutral max-w-none mb-16">
-            <p class="text-neutral-600 leading-relaxed mb-6">
-                In the .NET ecosystem, the "cost" of immutability is primarily measured in <strong>allocations</strong>
-                and <strong>GC (Garbage Collection) pressure</strong>. While C# has added features like
-                <code>records</code> and <code>init-only</code> properties to make immutability easier to write, it
-                handles the underlying memory differently than "pure" functional languages.
-            </p>
-
-            <p class="text-neutral-600 leading-relaxed mb-6">
-                Here is a high-level technical breakdown of how C# compares to Haskell, Elixir, Scala, and F#.
-            </p>
-
-            <hr class="my-8 border-neutral-200" />
-
-            <h2 class="text-xl font-medium mb-4">1. Structural Sharing vs. Defensive Copying</h2>
-
-            <p class="text-neutral-600 leading-relaxed mb-6">
-                The biggest "cost" in C# is that it lacks <strong>native persistent data structures</strong> in the
-                standard library (though <code>System.Collections.Immutable</code> exists).
-            </p>
-
-            <ul class="list-disc pl-5 space-y-2 text-neutral-600 mb-6">
-                <li><strong class="text-neutral-700">Haskell / Elixir / Scala / F#:</strong> Use <strong>Structural
-                        Sharing</strong>. When you "modify" a large list, these languages don't copy the whole thing.
-                    They create a new "head" that points to the existing "tail" of the data.</li>
-                <li><strong class="text-neutral-700">C#:</strong> If you use a standard <code>List&lt;T&gt;</code> and
-                    try to be immutable by returning <code>list.ToList()</code>, you are performing a <strong>Full
-                        Copy</strong>. This is $O(n)$ in time and memory.</li>
+<body id="top" class="content-page article-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Nicola Fiorillo, home">
+        <span class="brand__mark" aria-hidden="true">NF</span>
+        <span class="brand__copy">
+          <strong>Nicola Fiorillo</strong>
+          <span>Software Engineer &amp; Architect</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../til.html" aria-current="page">Today I Learned</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section class="content-hero article-hero" aria-labelledby="article-title">
+        <div class="section-rail">
+          <span class="section-number">01</span>
+          <p class="section-label">Today I Learned</p>
+        </div>
+        <div class="content-hero__body">
+          <a class="back-link" href="../til.html"><span aria-hidden="true">←</span> All notes</a>
+          <h1 id="article-title">The "Cost" of Immutability in .NET</h1>
+          <div class="article-meta">
+            <time datetime="2026-02-10">2026-02-10</time>
+            <ul class="tag-list" aria-label="Topics">
+              <li>.NET</li>
+              <li>Performance</li>
             </ul>
+          </div>
+        </div>
+      </section>
+      <section class="content-section" aria-label="Article content">
+        <div class="section-rail">
+          <span class="section-number">02</span>
+          <h2 class="section-label">Note</h2>
+        </div>
+        <div class="section-body">
+          <article class="article-content">
+          <p>
+            In the .NET ecosystem, the "cost" of immutability is primarily measured in <strong>allocations</strong>
+            and <strong>GC (Garbage Collection) pressure</strong>. While C# has added features like
+            <code>records</code> and <code>init-only</code> properties to make immutability easier to write, it
+            handles the underlying memory differently than "pure" functional languages.
+          </p>
 
-            <h2 class="text-xl font-medium mb-4">2. Allocation and GC Pressure</h2>
+          <p>
+            Here is a high-level technical breakdown of how C# compares to Haskell, Elixir, Scala, and F#.
+          </p>
 
-            <p class="text-neutral-600 leading-relaxed mb-6">
-                C#'s Garbage Collector is a <strong>Generational Mark-and-Sweep</strong> collector. It is highly
-                optimized for "short-lived" objects (Generation 0).
+          <hr>
+
+          <h2>1. Structural Sharing vs. Defensive Copying</h2>
+
+          <p>
+            The biggest "cost" in C# is that it lacks <strong>native persistent data structures</strong> in the
+            standard library (though <code>System.Collections.Immutable</code> exists).
+          </p>
+
+          <ul>
+            <li><strong>Haskell / Elixir / Scala / F#:</strong> Use <strong>Structural
+                Sharing</strong>. When you "modify" a large list, these languages don't copy the whole thing.
+              They create a new "head" that points to the existing "tail" of the data.</li>
+            <li><strong>C#:</strong> If you use a standard <code>List&lt;T&gt;</code> and
+              try to be immutable by returning <code>list.ToList()</code>, you are performing a <strong>Full
+                Copy</strong>. This is $O(n)$ in time and memory.</li>
+          </ul>
+
+          <h2>2. Allocation and GC Pressure</h2>
+
+          <p>
+            C#'s Garbage Collector is a <strong>Generational Mark-and-Sweep</strong> collector. It is highly
+            optimized for "short-lived" objects (Generation 0).
+          </p>
+
+          <ul>
+            <li><strong>The "Cost" Advantage:</strong> In C#, creating many small,
+              immutable objects is surprisingly cheap because the GC can clean up Gen 0 objects almost instantly.
+            </li>
+            <li><strong>The "Cost" Penalty:</strong> If your immutable objects live long
+              enough to be promoted to <strong>Generation 1 or 2</strong>, they become much more expensive to
+              collect. Pure functional languages (like Haskell) often use a "copying collector" that is even more
+              aggressive with short-lived data than .NET.</li>
+          </ul>
+
+          <h2>3. Comparison Table: C# vs. The Field</h2>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>C# (14)</th>
+                  <th>Haskell / Elixir</th>
+                  <th>F# / Scala</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Default State</td>
+                  <td>Mutable</td>
+                  <td>Immutable (Strict)</td>
+                  <td>Immutable (Preferential)</td>
+                </tr>
+                <tr>
+                  <td>Data Update</td>
+                  <td><code>with { }</code> (Copy)</td>
+                  <td>Structural Sharing</td>
+                  <td>Structural Sharing</td>
+                </tr>
+                <tr>
+                  <td>Memory Layout</td>
+                  <td>Contiguous (Fast cache)</td>
+                  <td>Linked/Tree (Cache misses)</td>
+                  <td>Mixed</td>
+                </tr>
+                <tr>
+                  <td>Equality</td>
+                  <td>Reference (Default)</td>
+                  <td>Value/Structural</td>
+                  <td>Value/Structural</td>
+                </tr>
+                <tr>
+                  <td>Threading</td>
+                  <td>Lock-heavy (if mutable)</td>
+                  <td>Lock-free (by design)</td>
+                  <td>Lock-free (mostly)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <hr>
+
+          <h2>4. When the "Cost" becomes a "Profit"</h2>
+
+          <p>
+            It's a common misconception that immutability is always slower. In modern C#, immutability can actually
+            <strong>increase</strong> performance in specific scenarios:
+          </p>
+
+          <ol>
+            <li><strong>Thread Safety:</strong> A mutable object requires <code>lock</code>
+              statements or <code>Monitor</code> entries to be thread-safe. Locks are incredibly expensive
+              (context switching, CPU stalls). An immutable <code>record</code> requires <strong>zero
+                locks</strong>, often making it faster in high-concurrency web apps (like ASP.NET Core).</li>
+            <li><strong>Identity Cache:</strong> Since a pure, immutable object never
+              changes, you can safely use it as a key in a <code>Dictionary</code> or cache its hash code. You
+              never have to worry about the hash changing while it's in a collection.</li>
+          </ol>
+
+          <hr>
+
+          <h2>Expert Strategy: The "Functional Core, Imperative Shell"</h2>
+
+          <p>
+            In C# 14, the most performant way to use FP is the <strong>sandwich</strong> approach:
+          </p>
+
+          <ol>
+            <li><strong>The Shell (Imperative):</strong> Use mutable logic for I/O, UI, and
+              high-frequency loops where you need <code>O(1)</code> performance.</li>
+            <li><strong>The Core (Functional):</strong> Use <code>records</code> and
+              <code>IEnumerable</code> for your business logic.
+            </li>
+          </ol>
+
+          <blockquote>
+            <p><strong>Warning:</strong> Avoid using <code>System.Collections.Immutable</code> in a tight
+              <code>for</code> loop (e.g., adding 10,000 items to an <code>ImmutableList</code>). Because it lacks
+              the specialized runtime optimizations of Haskell, it will be significantly slower than a mutable
+              <code>List&lt;T&gt;</code> that you simply "freeze" or wrap in a <code>ReadOnlyCollection</code> at
+              the end.
             </p>
+          </blockquote>
 
-            <ul class="list-disc pl-5 space-y-2 text-neutral-600 mb-6">
-                <li><strong class="text-neutral-700">The "Cost" Advantage:</strong> In C#, creating many small,
-                    immutable objects is surprisingly cheap because the GC can clean up Gen 0 objects almost instantly.
-                </li>
-                <li><strong class="text-neutral-700">The "Cost" Penalty:</strong> If your immutable objects live long
-                    enough to be promoted to <strong>Generation 1 or 2</strong>, they become much more expensive to
-                    collect. Pure functional languages (like Haskell) often use a "copying collector" that is even more
-                    aggressive with short-lived data than .NET.</li>
-            </ul>
-
-            <h2 class="text-xl font-medium mb-4">3. Comparison Table: C# vs. The Field</h2>
-
-            <div class="overflow-x-auto mb-8">
-                <table class="w-full text-left border-collapse text-sm">
-                    <thead>
-                        <tr class="border-b border-neutral-200">
-                            <th class="py-2 font-medium text-neutral-700">Feature</th>
-                            <th class="py-2 font-medium text-neutral-700">C# (14)</th>
-                            <th class="py-2 font-medium text-neutral-700">Haskell / Elixir</th>
-                            <th class="py-2 font-medium text-neutral-700">F# / Scala</th>
-                        </tr>
-                    </thead>
-                    <tbody class="text-neutral-600">
-                        <tr class="border-b border-neutral-100">
-                            <td class="py-2 font-medium text-neutral-700">Default State</td>
-                            <td class="py-2">Mutable</td>
-                            <td class="py-2">Immutable (Strict)</td>
-                            <td class="py-2">Immutable (Preferential)</td>
-                        </tr>
-                        <tr class="border-b border-neutral-100">
-                            <td class="py-2 font-medium text-neutral-700">Data Update</td>
-                            <td class="py-2"><code>with { }</code> (Copy)</td>
-                            <td class="py-2">Structural Sharing</td>
-                            <td class="py-2">Structural Sharing</td>
-                        </tr>
-                        <tr class="border-b border-neutral-100">
-                            <td class="py-2 font-medium text-neutral-700">Memory Layout</td>
-                            <td class="py-2">Contiguous (Fast cache)</td>
-                            <td class="py-2">Linked/Tree (Cache misses)</td>
-                            <td class="py-2">Mixed</td>
-                        </tr>
-                        <tr class="border-b border-neutral-100">
-                            <td class="py-2 font-medium text-neutral-700">Equality</td>
-                            <td class="py-2">Reference (Default)</td>
-                            <td class="py-2">Value/Structural</td>
-                            <td class="py-2">Value/Structural</td>
-                        </tr>
-                        <tr class="border-b border-neutral-100">
-                            <td class="py-2 font-medium text-neutral-700">Threading</td>
-                            <td class="py-2">Lock-heavy (if mutable)</td>
-                            <td class="py-2">Lock-free (by design)</td>
-                            <td class="py-2">Lock-free (mostly)</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <hr class="my-8 border-neutral-200" />
-
-            <h2 class="text-xl font-medium mb-4">4. When the "Cost" becomes a "Profit"</h2>
-
-            <p class="text-neutral-600 leading-relaxed mb-6">
-                It's a common misconception that immutability is always slower. In modern C#, immutability can actually
-                <strong>increase</strong> performance in specific scenarios:
-            </p>
-
-            <ol class="list-decimal pl-5 space-y-2 text-neutral-600 mb-6">
-                <li><strong class="text-neutral-700">Thread Safety:</strong> A mutable object requires <code>lock</code>
-                    statements or <code>Monitor</code> entries to be thread-safe. Locks are incredibly expensive
-                    (context switching, CPU stalls). An immutable <code>record</code> requires <strong>zero
-                        locks</strong>, often making it faster in high-concurrency web apps (like ASP.NET Core).</li>
-                <li><strong class="text-neutral-700">Identity Cache:</strong> Since a pure, immutable object never
-                    changes, you can safely use it as a key in a <code>Dictionary</code> or cache its hash code. You
-                    never have to worry about the hash changing while it's in a collection.</li>
-            </ol>
-
-            <hr class="my-8 border-neutral-200" />
-
-            <h2 class="text-xl font-medium mb-4">Expert Strategy: The "Functional Core, Imperative Shell"</h2>
-
-            <p class="text-neutral-600 leading-relaxed mb-6">
-                In C# 14, the most performant way to use FP is the <strong>sandwich</strong> approach:
-            </p>
-
-            <ol class="list-decimal pl-5 space-y-2 text-neutral-600 mb-6">
-                <li><strong class="text-neutral-700">The Shell (Imperative):</strong> Use mutable logic for I/O, UI, and
-                    high-frequency loops where you need <code>O(1)</code> performance.</li>
-                <li><strong class="text-neutral-700">The Core (Functional):</strong> Use <code>records</code> and
-                    <code>IEnumerable</code> for your business logic.
-                </li>
-            </ol>
-
-            <blockquote class="border-l-4 border-neutral-200 pl-4 italic mb-6">
-                <p><strong>Warning:</strong> Avoid using <code>System.Collections.Immutable</code> in a tight
-                    <code>for</code> loop (e.g., adding 10,000 items to an <code>ImmutableList</code>). Because it lacks
-                    the specialized runtime optimizations of Haskell, it will be significantly slower than a mutable
-                    <code>List&lt;T&gt;</code> that you simply "freeze" or wrap in a <code>ReadOnlyCollection</code> at
-                    the end.
-                </p>
-            </blockquote>
-
-        </article>
-        </main>
-    </div>
+          </article>
+        </div>
+      </section>
+      <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-rail">
+          <span class="section-number">03</span>
+          <h2 class="section-label" id="contact-title">Contact</h2>
+        </div>
+        <div class="section-body contact-section__body">
+          <p class="contact-section__heading">Consulting &amp;<br>professional contacts.</p>
+          <ul class="contact-list" aria-label="Contact and social links">
+            <li><a href="mailto:nicola.fiorillo@gmail.com"><span>Hire me</span><span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/nicolafiorillo" target="_blank" rel="noopener"><span>GitHub</span><span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><a href="https://linkedin.com/in/nicolafiorillo" target="_blank" rel="noopener"><span>LinkedIn</span><span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><a href="https://twitter.com/nicolafiorillo" target="_blank" rel="noopener"><span>Twitter</span><span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><a href="https://t.me/nicolafiorillo" target="_blank" rel="noopener"><span>Telegram</span><span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><a href="https://www.slideshare.net/fnicola" target="_blank" rel="noopener"><span>Slideshare</span><span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Nicola Fiorillo <span aria-hidden="true">/</span> Software Engineer &amp; Architect</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </div>
 </body>
 
 </html>
